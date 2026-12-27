@@ -1,0 +1,10 @@
+{
+  "name": "Detektif Squad — Game Misteri Berkelompok",
+  "short_name": "Detektif Squad",
+  "description": "Platform mobile web game misteri & deduksi berkelompok",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0b10",
+  "theme_color": "#0a0b10",
+  "orientation": "portrait"
+}
