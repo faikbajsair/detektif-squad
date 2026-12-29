@@ -1,6 +1,10 @@
 import { getCaseById } from "@/data/cases";
 import { getSupabaseServerClient } from "@/lib/supabase";
 import {
+  syncGameLogToSheets,
+  syncLeaderboardToSheets,
+} from "@/lib/sheetsSync";
+import {
   ChallengeModifier,
   EvidenceMode,
   PlayMode,
@@ -176,6 +180,12 @@ export async function createRoom(params: {
   };
 
   await saveRoom(room);
+  syncGameLogToSheets({
+    eventType: "ROOM_CREATED",
+    room,
+    caseTitle: casePack.title,
+    detail: `Room baru dibuat (${room.playMode}/${room.evidenceMode})`,
+  }).catch(() => {});
   return { room, playerId: hostId };
 }
 
@@ -225,6 +235,12 @@ export async function joinRoom(
   });
 
   await saveRoom(room);
+  syncGameLogToSheets({
+    eventType: "PLAYER_JOINED",
+    room,
+    caseTitle: casePack.title,
+    detail: `${player.name} bergabung (total ${room.players.length} pemain)`,
+  }).catch(() => {});
   return { room, playerId };
 }
 
@@ -472,6 +488,12 @@ export async function applyRoomAction(
             createdAt: now,
             isSystem: true,
           });
+          syncGameLogToSheets({
+            eventType: `PHASE_${nextPhase}_UNLOCKED`,
+            room,
+            caseTitle: casePack.title,
+            detail: `Tim berhasil menembus ${objective.title}`,
+          }).catch(() => {});
         } else {
           room.status = "solved";
           room.finishedAt = now;
@@ -483,6 +505,17 @@ export async function applyRoomAction(
             createdAt: now,
             isSystem: true,
           });
+          syncGameLogToSheets({
+            eventType: "CASE_SOLVED",
+            room,
+            caseTitle: casePack.title,
+            detail: `Kasus terpecahkan (Salah: ${room.wrongAttempts})`,
+          }).catch(() => {});
+          syncLeaderboardToSheets(
+            room,
+            casePack.title,
+            casePack.estimatedMinutes
+          ).catch(() => {});
         }
       } else {
         room.wrongAttempts += 1;

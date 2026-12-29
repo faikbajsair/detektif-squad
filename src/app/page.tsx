@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ALL_CASES } from "@/data/cases";
 import { AuthModal, ClientUser } from "@/components/AuthModal";
@@ -28,6 +29,7 @@ import {
   X,
   LogIn,
   LogOut,
+  Trophy,
 } from "lucide-react";
 
 const DIFFICULTY_BADGE: Record<DifficultyTier, string> = {
@@ -164,6 +166,14 @@ export default function HomePage() {
           </div>
 
           <div className="flex items-center gap-1.5">
+            <Link
+              href="/leaderboard"
+              title="Papan Peringkat"
+              className="inline-flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 p-2 text-amber-400 transition active:scale-95"
+            >
+              <Trophy className="h-4 w-4" />
+            </Link>
+
             {user ? (
               <button
                 type="button"

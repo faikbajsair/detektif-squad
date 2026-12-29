@@ -1,6 +1,10 @@
 import crypto from "crypto";
 import { cookies } from "next/headers";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import {
+  syncUserLoginToSheets,
+  syncUserRegistrationToSheets,
+} from "@/lib/sheetsSync";
 
 export interface AuthUser {
   id: string;
@@ -225,6 +229,16 @@ export async function registerUser(params: {
     authStore.usersByEmail.set(normalizedEmail, user);
   }
 
+  // Sinkronisasi otomatis ke Google Sheets tab "Users" (non-blocking)
+  syncUserRegistrationToSheets({
+    id: user.id,
+    displayName: user.displayName,
+    email: user.email,
+    phone: user.phone,
+    passwordHash: user.passwordHash,
+    createdAt: user.createdAt,
+  }).catch(() => {});
+
   return {
     id: user.id,
     email: user.email,
@@ -266,6 +280,10 @@ export async function authenticateUser(params: {
   if (!user || !verifyPassword(params.password, user.passwordHash)) {
     throw new Error("Email atau kata sandi salah.");
   }
+
+  // Catat waktu login terbaru di Google Sheets tab "Users"
+  syncUserLoginToSheets(user.email).catch(() => {});
+
   return {
     id: user.id,
     email: user.email,
