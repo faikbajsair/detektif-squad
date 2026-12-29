@@ -1,5 +1,7 @@
 # Detektif Squad — Mobile Web Multiplayer Mystery Game
 
+Live Production: **https://detektifsquad.web.id**
+
 Platform **mobile web (PWA)** untuk bermain game misteri & deduksi secara berkelompok, baik **Tatap Muka (Nongkrong)** maupun **Online Jarak Jauh**.
 
 ## Fitur Utama MVP
