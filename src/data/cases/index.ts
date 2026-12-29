@@ -1,5 +1,6 @@
 import { CasePack } from "@/types/game";
 import { deceptiveDemiseCase } from "./deceptive-demise";
+import { drafTerakhirLantai14Case } from "./draf-terakhir-lantai-14";
 
 const comingSoonCases: CasePack[] = [
   {
@@ -100,7 +101,11 @@ const comingSoonCases: CasePack[] = [
   },
 ];
 
-export const ALL_CASES: CasePack[] = [deceptiveDemiseCase, ...comingSoonCases];
+export const ALL_CASES: CasePack[] = [
+  deceptiveDemiseCase,
+  drafTerakhirLantai14Case,
+  ...comingSoonCases,
+];
 
 export function getCaseById(caseId: string): CasePack | undefined {
   return ALL_CASES.find((c) => c.id === caseId);

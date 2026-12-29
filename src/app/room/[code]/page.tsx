@@ -953,9 +953,9 @@ export default function RoomPage({
                 })}
               </div>
 
-              {/* Reason Cards (Objective 2) */}
-              {currentObjective.type === "killer_and_reasons" &&
-                currentObjective.reasonOptions && (
+              {/* Reason Cards (Supports both killer_and_reasons & multi_suspect with reasons) */}
+              {currentObjective.reasonOptions &&
+                currentObjective.reasonOptions.length > 0 && (
                   <div className="mt-4 space-y-2">
                     <div className="text-[11px] font-bold uppercase text-zinc-400">
                       2. Pilih {currentObjective.requiredReasonCount ?? 2} Bukti
@@ -1036,7 +1036,7 @@ export default function RoomPage({
                 disabled={
                   actionBusy ||
                   pickedSuspects.length === 0 ||
-                  (currentObjective.type === "killer_and_reasons" &&
+                  (Boolean(currentObjective.reasonOptions?.length) &&
                     pickedReasons.length <
                       (currentObjective.requiredReasonCount ?? 2))
                 }

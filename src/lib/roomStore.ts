@@ -436,9 +436,27 @@ export async function applyRoomAction(
       if (objective.type === "multi_suspect" && objective.correctSuspectIds) {
         const expected = [...objective.correctSuspectIds].sort();
         const submitted = [...new Set(payload.suspectIds)].sort();
-        isCorrect =
+        const suspectsMatch =
           expected.length === submitted.length &&
           expected.every((id, idx) => id === submitted[idx]);
+
+        if (objective.validReasonIds && objective.validReasonIds.length > 0) {
+          const required = objective.requiredReasonCount ?? 2;
+          const uniqueReasons = [...new Set(payload.reasonIds)];
+          const validCount = uniqueReasons.filter((r) =>
+            objective.validReasonIds?.includes(r)
+          ).length;
+          const allValid = uniqueReasons.every((r) =>
+            objective.validReasonIds?.includes(r)
+          );
+          isCorrect =
+            suspectsMatch &&
+            uniqueReasons.length === required &&
+            validCount === required &&
+            allValid;
+        } else {
+          isCorrect = suspectsMatch;
+        }
       } else if (
         objective.type === "killer_and_reasons" &&
         objective.correctKillerId &&
