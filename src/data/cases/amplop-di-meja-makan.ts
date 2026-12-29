@@ -114,6 +114,15 @@ export const amplopDiMejaMakanCase: CasePack = {
           value: "Tercium aroma kuat minyak kayu putih di lipatan amplop",
         },
       ],
+      handwrittenDoc: {
+        paperTitle: "Surat Anonim di Dalam Amplop Cokelat (Sobekan Buku 'Sinar')",
+        dateLabel: "Ditemukan: Minggu, 12 Okt 2026 — 06:45 WIB",
+        forensicTag: "Aroma Minyak Kayu Putih Kuat",
+        lines: [
+          "BUKA MATAMU, SARI.",
+          "SUAMIMU LEBIH NYAMAN DENGAN PEREMPUAN LAIN DARIPADA ISTRI YANG SELALU MARAH-MARAH.",
+        ],
+      },
       paragraphs: [
         "• Foto cetak ukuran 4R memperlihatkan Arif duduk berhadapan dengan Ratna di meja kayu warung kopi pinggir jalan dengan dua gelas teh hangat dan jas hujan basah di kursi samping.",
         "• Isi surat tulisan tangan huruf kapital (disamarkan): 'BUKA MATAMU, SARI. SUAMIMU LEBIH NYAMAN DENGAN PEREMPUAN LAIN DARIPADA ISTRI YANG SELALU MARAH-MARAH.'",
@@ -130,6 +139,18 @@ export const amplopDiMejaMakanCase: CasePack = {
         { label: "Kuitansi Bengkel", value: "Bengkel Pak Ujang — 10 Okt 2026, 16:50 WIB (Ganti Busi Motor)" },
         { label: "Struk Warung Kopi", value: "Warung Teh Mang Dadang — 10 Okt 2026, 17:15 WIB (2 Teh Hangat, Rp 12.000)" },
       ],
+      physicalReceipt: {
+        merchantName: "WARUNG TEH MANG DADANG & BENGKEL PAK UJANG",
+        receiptType: "Struk Kertas & Kuitansi",
+        dateTime: "10 Okt 2026 • 16:50 – 17:15 WIB",
+        stampText: "LUNAS",
+        items: [
+          { label: "Ganti Busi Motor (Bengkel Pak Ujang, 16:50)", value: "Rp 35.000" },
+          { label: "2x Teh Hangat Manis (Warung Teh, 17:15)", value: "Rp 12.000" },
+          { label: "Durasi Berteduh Hujan Deras", value: "± 20 Menit" },
+        ],
+        footerNote: "Catatan Buku Saku Arif (11 Okt): 'Sudah bicara baik-baik ke Ratna. Saya pilih Sari & Raka.'",
+      },
       paragraphs: [
         "• Kuitansi bengkel dan struk warung kopi kertas membuktikan pertemuan Arif dan Ratna hanya berlangsung sekitar 20 menit saat hujan deras ketika motor Ratna mogok dekat kantor.",
         "• Di halaman terakhir buku saku catatan kerja Arif tertulis dengan pulpen biru: '11 Okt pagi — Aku sudah bicara baik-baik dengan Ratna. Aku akui sempat salah karena terlalu nyaman curhat, tapi aku tetap mencintai Sari dan Raka. Mulai hari ini aku jaga jarak dan memilih mempertahankan rumah tanggaku.'",

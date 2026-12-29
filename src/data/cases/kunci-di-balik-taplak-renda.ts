@@ -115,6 +115,17 @@ export const kunciDiBalikTaplakRendaCase: CasePack = {
           value: "Tukang kunci keliling — Sabtu, 14 Nov 2026 (Rp 25.000)",
         },
       ],
+      physicalReceipt: {
+        merchantName: "TUKANG KUNCI KELILING — JAYA KUNCI",
+        receiptType: "Sobekan Kuitansi (Ditemukan di Bawah Taplak Renda)",
+        dateTime: "SABTU, 14 NOV 2026 • 10:30 WIB",
+        stampText: "NODA SELAI NANAS",
+        items: [
+          { label: "Jasa Duplikat 1x Kunci Lemari Jati", value: "Rp 25.000" },
+          { label: "Bahan Kunci", value: "Kuningan Baru" },
+        ],
+        footerNote: "Terdapat bercak lengket selai nanas di sudut kanan kertas kuitansi.",
+      },
       paragraphs: [
         "• Lubang kunci lemari jati dipenuhi serbuk kuningan halus, membuktikan pintu lemari baru saja dibuka memakai kunci duplikat yang baru dicetak.",
         "• Di bawah taplak renda meja rias kamar tamu ditemukan sobekan kuitansi tukang kunci keliling ('Duplikat 1 kunci lemari jati') dengan bercak noda selai nanas di pinggir kertasnya.",
@@ -205,6 +216,18 @@ export const kunciDiBalikTaplakRendaCase: CasePack = {
           value: "15 Nov, PUKUL 13:22 WIB (pembelian rokok — bukan 13:25–14:20!)",
         },
       ],
+      physicalReceipt: {
+        merchantName: "MINIMARKET UJUNG GANG (STRUK HENDRA)",
+        receiptType: "Struk Kasir Thermal",
+        dateTime: "MINGGU, 15 NOV 2026 • 13:22 WIB",
+        stampText: "ALIBI BENTROK!",
+        items: [
+          { label: "1x Rokok Filter", value: "Rp 32.000" },
+          { label: "1x Air Mineral 600ml", value: "Rp 4.500" },
+          { label: "Tagihan Koperasi (Saku Jaket)", value: "Rp 18.500.000" },
+        ],
+        footerNote: "Hendra mengaku pergi 13:25–14:20 WIB, padahal struk tercetak pukul 13:22 WIB!",
+      },
       paragraphs: [
         "• Di saku jaket Hendra ditemukan surat tagihan cicilan & koperasi Rp 18,5 juta yang jatuh tempo hari ini, plus kuitansi gadai gelang emas Bu Kartini.",
         "• Struk minimarket ujung gang tercetak pukul 13:22 WIB—membuktikan Hendra berbohong soal pergi pukul 13:25–14:20 WIB dan sebenarnya sudah kembali ke rumah sebelum pukul 13:45 WIB!",

@@ -16,6 +16,10 @@ import {
   Heart,
   ZoomIn,
   X,
+  Wifi,
+  BatteryCharging,
+  FileWarning,
+  ReceiptText,
 } from "lucide-react";
 
 interface EvidenceViewerProps {
@@ -157,9 +161,22 @@ export function EvidenceViewer({ evidence, onPinClue }: EvidenceViewerProps) {
         </div>
       )}
 
-      {/* Diegetic WhatsApp Chat UI */}
+      {/* Diegetic Realistic Smartphone Frame + WhatsApp Chat UI */}
       {evidence.whatsappChat && (
-        <div className="overflow-hidden rounded-2xl border border-emerald-900/50 bg-[#0b141a] shadow-lg">
+        <div className="overflow-hidden rounded-[26px] border-[3px] border-zinc-700 bg-[#0b141a] shadow-2xl ring-1 ring-white/10">
+          {/* Realistic Smartphone Status Bar */}
+          <div className="flex items-center justify-between bg-black/90 px-4 py-1.5 text-[10px] font-semibold text-zinc-300">
+            <span className="font-mono">
+              {evidence.whatsappChat.messages[0]?.time ?? "20:15"}
+            </span>
+            <div className="h-3 w-16 rounded-full bg-zinc-900 ring-1 ring-zinc-800" />
+            <div className="flex items-center gap-1.5 text-zinc-300">
+              <Wifi className="h-3 w-3" />
+              <span className="text-[9px]">5G</span>
+              <BatteryCharging className="h-3.5 w-3.5 text-emerald-400" />
+            </div>
+          </div>
+
           <div className="flex items-center justify-between bg-[#1f2c34] px-3.5 py-2.5">
             <div>
               <div className="text-xs font-bold text-white">
@@ -229,9 +246,17 @@ export function EvidenceViewer({ evidence, onPinClue }: EvidenceViewerProps) {
         </div>
       )}
 
-      {/* Diegetic Social Media Post Card (Instagram / Threads / TikTok) */}
+      {/* Diegetic Realistic Smartphone Frame + Social Media Post Card */}
       {evidence.socialPost && (
-        <div className="overflow-hidden rounded-2xl border border-zinc-700/80 bg-zinc-950 shadow-lg">
+        <div className="overflow-hidden rounded-[26px] border-[3px] border-zinc-700 bg-zinc-950 shadow-2xl ring-1 ring-white/10">
+          <div className="flex items-center justify-between bg-black px-4 py-1.5 text-[10px] font-semibold text-zinc-300">
+            <span className="font-mono">{evidence.socialPost.time.slice(0, 5)}</span>
+            <div className="h-3 w-16 rounded-full bg-zinc-900 ring-1 ring-zinc-800" />
+            <div className="flex items-center gap-1.5 text-zinc-300">
+              <Wifi className="h-3 w-3" />
+              <BatteryCharging className="h-3.5 w-3.5 text-emerald-400" />
+            </div>
+          </div>
           <div className="flex items-center justify-between border-b border-zinc-800 px-3.5 py-2.5">
             <div className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-[11px] font-black text-white">
@@ -383,6 +408,141 @@ export function EvidenceViewer({ evidence, onPinClue }: EvidenceViewerProps) {
                 )}
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Realistic Physical Thermal Receipt / Kuitansi / Ticket */}
+      {evidence.physicalReceipt && (
+        <div className="relative mx-auto max-w-sm overflow-hidden rounded-sm border border-stone-300/80 bg-[#f6f1e7] p-4 font-mono text-zinc-900 shadow-2xl">
+          <div className="flex items-start justify-between border-b-2 border-dashed border-stone-400 pb-2.5">
+            <div>
+              <div className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-stone-500">
+                <ReceiptText className="h-3 w-3" /> {evidence.physicalReceipt.receiptType}
+              </div>
+              <div className="mt-0.5 text-sm font-black uppercase tracking-tight text-zinc-900">
+                {evidence.physicalReceipt.merchantName}
+              </div>
+              <div className="text-[11px] font-semibold text-stone-600">
+                {evidence.physicalReceipt.dateTime}
+              </div>
+            </div>
+            {evidence.physicalReceipt.stampText && (
+              <span className="-rotate-6 rounded border-2 border-red-700/80 px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-red-700">
+                {evidence.physicalReceipt.stampText}
+              </span>
+            )}
+          </div>
+
+          <div className="my-3 space-y-1.5 text-xs">
+            {evidence.physicalReceipt.items.map((item, idx) => (
+              <div key={idx} className="flex justify-between gap-2">
+                <span className="text-stone-700">{item.label}</span>
+                <span className="text-right font-bold text-zinc-950">
+                  {item.value}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {evidence.physicalReceipt.footerNote && (
+            <div className="border-t-2 border-dashed border-stone-400 pt-2 text-[11px] font-semibold text-stone-700">
+              {evidence.physicalReceipt.footerNote}
+            </div>
+          )}
+
+          <div className="mt-3 flex justify-end">
+            <button
+              type="button"
+              onClick={() =>
+                handlePin(
+                  "receipt-pin",
+                  `[Bukti Struk: ${evidence.physicalReceipt!.merchantName} — ${evidence.physicalReceipt!.dateTime}] ${evidence.physicalReceipt!.footerNote ?? evidence.physicalReceipt!.items.map((i) => `${i.label}: ${i.value}`).join(", ")}`
+                )
+              }
+              className={`inline-flex items-center gap-1 rounded border px-2 py-1 font-sans text-[10px] font-bold ${
+                pinnedLocal["receipt-pin"]
+                  ? "border-emerald-700 bg-emerald-700 text-white"
+                  : "border-zinc-800 bg-zinc-900 text-amber-300"
+              }`}
+            >
+              {pinnedLocal["receipt-pin"] ? (
+                <>
+                  <Check className="h-3 w-3" /> Disematkan
+                </>
+              ) : (
+                <>
+                  <Pin className="h-3 w-3" /> Pin Nota Ini
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Realistic Handwritten Letter / Torn Notebook Page */}
+      {evidence.handwrittenDoc && (
+        <div
+          className="relative overflow-hidden rounded-xl border border-amber-900/40 bg-[#f5ecd9] p-4 text-stone-900 shadow-2xl"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(transparent, transparent 27px, rgba(59,130,246,0.18) 28px)",
+          }}
+        >
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-red-400/40 pb-2">
+            <div>
+              <div className="text-[10px] font-black uppercase tracking-widest text-stone-500">
+                {evidence.handwrittenDoc.paperTitle}
+              </div>
+              <div className="font-mono text-xs font-bold text-stone-700">
+                {evidence.handwrittenDoc.dateLabel}
+              </div>
+            </div>
+            {evidence.handwrittenDoc.forensicTag && (
+              <span className="inline-flex items-center gap-1 rounded border border-red-700/70 bg-red-100/80 px-2 py-0.5 text-[10px] font-extrabold text-red-800">
+                <FileWarning className="h-3 w-3" />
+                {evidence.handwrittenDoc.forensicTag}
+              </span>
+            )}
+          </div>
+
+          <div className="space-y-2.5 py-1 font-serif text-[14px] italic leading-7 text-stone-900">
+            {evidence.handwrittenDoc.lines.map((line, idx) => (
+              <p key={idx}>{line}</p>
+            ))}
+          </div>
+
+          {evidence.handwrittenDoc.signature && (
+            <div className="mt-2 text-right font-serif text-sm font-bold italic text-stone-800">
+              — {evidence.handwrittenDoc.signature}
+            </div>
+          )}
+
+          <div className="mt-3 flex justify-end">
+            <button
+              type="button"
+              onClick={() =>
+                handlePin(
+                  "handwritten-pin",
+                  `[${evidence.handwrittenDoc!.paperTitle} (${evidence.handwrittenDoc!.dateLabel})] ${evidence.handwrittenDoc!.lines[0]}`
+                )
+              }
+              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-sans text-[10px] font-bold ${
+                pinnedLocal["handwritten-pin"]
+                  ? "border-emerald-700 bg-emerald-700 text-white"
+                  : "border-stone-800 bg-stone-900 text-amber-300"
+              }`}
+            >
+              {pinnedLocal["handwritten-pin"] ? (
+                <>
+                  <Check className="h-3 w-3" /> Disematkan
+                </>
+              ) : (
+                <>
+                  <Pin className="h-3 w-3" /> Pin Berkas Tulis Tangan
+                </>
+              )}
+            </button>
           </div>
         </div>
       )}

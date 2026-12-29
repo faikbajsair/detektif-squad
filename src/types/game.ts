@@ -105,6 +105,24 @@ export interface VoiceNoteEvidence {
   transcript: string;
 }
 
+export interface PhysicalReceiptEvidence {
+  merchantName: string;
+  receiptType: string;
+  dateTime: string;
+  stampText?: string;
+  items: { label: string; value: string }[];
+  footerNote?: string;
+}
+
+export interface HandwrittenDocEvidence {
+  paperTitle: string;
+  dateLabel: string;
+  forensicTag?: string;
+  lines: string[];
+  signature?: string;
+  tornEdge?: boolean;
+}
+
 export interface EvidenceItem {
   id: string;
   phase: number;
@@ -126,6 +144,8 @@ export interface EvidenceItem {
   };
   socialPost?: SocialPostEvidence;
   voiceNote?: VoiceNoteEvidence;
+  physicalReceipt?: PhysicalReceiptEvidence;
+  handwrittenDoc?: HandwrittenDocEvidence;
   accessLogs?: AccessLogRow[];
   mapRooms?: MapRoomInfo[];
   cipherNote?: {

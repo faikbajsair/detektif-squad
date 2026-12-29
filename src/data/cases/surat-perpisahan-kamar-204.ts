@@ -116,6 +116,16 @@ export const suratPerpisahanKamar204Case: CasePack = {
           value: "Tanggal ditulis '18 Okt' dengan goresan huruf 'g' tajam lurus ke bawah",
         },
       ],
+      handwrittenDoc: {
+        paperTitle: "Surat Perpisahan di Meja Belajar Kamar 204",
+        dateLabel: "Tertulis: '18 Okt' (Bukan '18/10'!)",
+        forensicTag: "Grafologi: Huruf 'g' Tajam ke Bawah",
+        lines: [
+          "18 Okt",
+          "Maaf aku sudah tidak kuat lagi dengan semua ini.",
+          "Jangan cari aku. Biarkan aku pergi sendiri.",
+        ],
+      },
       paragraphs: [
         "• Kacamata minus -4.5 milik Naya tertinggal rapi di samping cangkir teh hangat yang baru diminum separuh—Naya tidak mungkin bepergian jauh sendirian di malam hari tanpa kacamatanya!",
         "• Berbeda dari narasi 'menyerah', di meja terdapat tiket cetak Seminar Arsitektur untuk minggu depan dan sepatu kanvasnya baru selesai dicuci untuk presentasi hari ini.",
@@ -155,6 +165,16 @@ export const suratPerpisahanKamar204Case: CasePack = {
         { label: "Format Tanggal Asli Naya", value: "'18/10' (huruf 'g' membulat ke kiri)" },
         { label: "Struk Parkir Dimas", value: "Indomaret Dago (3 km dari kos) — 18 Okt, 19:55 WIB" },
       ],
+      handwrittenDoc: {
+        paperTitle: "Buku Jurnal Pemulihan Asli — Naya Kusuma",
+        dateLabel: "Tertulis: '18/10' (Format Asli Naya)",
+        forensicTag: "Grafologi: Huruf 'g' Membulat ke Kiri",
+        lines: [
+          "Sesi konseling minggu ini bikin aku jauh lebih kuat. Duka atas kepergian Kakak bukan alasan untuk terus menyalahkan diri.",
+          "Besok pagi di presentasi sayembara, aku akan klarifikasi ke juri kenapa namaku sebagai perancang utama mendadak dihapus dari proposal tim. Aku tidak mau diam lagi.",
+        ],
+        signature: "Naya",
+      },
       paragraphs: [
         "• Jurnal Pemulihan Naya (18/10): 'Sesi konseling minggu ini bikin aku jauh lebih kuat. Aku sadar duka atas kepergian Kakak bukan alasan untuk terus menyalahkan diri. Besok pagi di presentasi sayembara, aku akan klarifikasi ke juri kenapa namaku sebagai perancang utama mendadak dihapus dari proposal tim. Aku tidak mau diam lagi.'",
       ],

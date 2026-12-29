@@ -77,6 +77,7 @@ export default function RoomPage({
   const [actionBusy, setActionBusy] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [phaseBanner, setPhaseBanner] = useState<string | null>(null);
 
   // Voting local selection
   const [pickedSuspects, setPickedSuspects] = useState<string[]>([]);
@@ -212,17 +213,20 @@ export default function RoomPage({
     }
   }, [room, notesDirty]);
 
-  // Play SFX on feedback / phase / solved transitions
+  // Play SFX & dramatic phase-unlock banner on phase / feedback transitions
   useEffect(() => {
     if (!room?.lastFeedback) return;
     if (room.status === "solved") {
       playVictorySfx();
     } else if (room.lastFeedback.type === "success") {
       playPhaseUnlockSfx();
+      setPhaseBanner(room.lastFeedback.message);
+      const t = setTimeout(() => setPhaseBanner(null), 3200);
+      return () => clearTimeout(t);
     } else if (room.lastFeedback.type === "error") {
       playErrorSfx();
     }
-  }, [room?.lastFeedback?.timestamp, room?.lastFeedback?.type, room?.status]);
+  }, [room?.lastFeedback?.timestamp, room?.lastFeedback?.type, room?.status, room?.lastFeedback?.message]);
 
   // Reset local vote selection when phase changes
   useEffect(() => {
@@ -808,6 +812,29 @@ export default function RoomPage({
           </div>
         )}
       </header>
+
+      {/* Dramatic Breaking Update Overlay when a new Phase unlocks */}
+      {phaseBanner && (
+        <div
+          onClick={() => setPhaseBanner(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-5 backdrop-blur-sm animate-in fade-in"
+        >
+          <div className="w-full max-w-sm rounded-2xl border-2 border-amber-400 bg-gradient-to-b from-amber-950/90 to-zinc-950 p-6 text-center shadow-[0_0_40px_rgba(245,158,11,0.35)]">
+            <span className="inline-block -rotate-2 rounded border-2 border-emerald-400 bg-emerald-500/20 px-3 py-1 text-[11px] font-black uppercase tracking-widest text-emerald-300">
+              BREAKING EVIDENCE UNLOCKED
+            </span>
+            <h3 className="mt-3 text-lg font-black text-white">
+              FASE {room.currentPhase} TERBUKA!
+            </h3>
+            <p className="mt-2 text-xs leading-relaxed text-amber-100/90">
+              {phaseBanner}
+            </p>
+            <p className="mt-4 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+              Ketuk di mana saja untuk lanjut
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Paused Overlay — menyembunyikan bukti agar adil saat dijeda */}
       {isPaused && (
