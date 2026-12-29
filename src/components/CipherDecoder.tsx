@@ -21,7 +21,7 @@ function decodeA1Z26(input: string): string {
 }
 
 export function CipherDecoder({ presets }: CipherDecoderProps) {
-  const [input, setInput] = useState(presets?.[0]?.code ?? "16 15 9 19 15 14");
+  const [input, setInput] = useState(presets?.[0]?.code ?? "");
   const [showTable, setShowTable] = useState(false);
 
   const decoded = input.trim() ? decodeA1Z26(input) : "";

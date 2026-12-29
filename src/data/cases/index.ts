@@ -15,8 +15,9 @@ const comingSoonCases: CasePack[] = [
     estimatedMinutes: 50,
     minPlayers: 2,
     maxPlayers: 6,
+    requiresLogin: true,
     available: false,
-    comingSoonNote: "Slot siap diisi melalui Case Pack JSON / CMS",
+    comingSoonNote: "Wajib Login • Slot siap diisi via Case Pack",
     coverGradient: "from-sky-950 via-zinc-900 to-indigo-950",
     briefing: {
       caseNumber: "KASUS #002",
@@ -46,8 +47,9 @@ const comingSoonCases: CasePack[] = [
     estimatedMinutes: 85,
     minPlayers: 2,
     maxPlayers: 6,
+    requiresLogin: true,
     available: false,
-    comingSoonNote: "Mendukung modul Chat HP & Transaksi",
+    comingSoonNote: "Wajib Login • Modul Chat HP & Transaksi",
     coverGradient: "from-emerald-950 via-zinc-900 to-teal-950",
     briefing: {
       caseNumber: "KASUS #003",
@@ -77,8 +79,9 @@ const comingSoonCases: CasePack[] = [
     estimatedMinutes: 120,
     minPlayers: 3,
     maxPlayers: 8,
+    requiresLogin: true,
     available: false,
-    comingSoonNote: "Mendukung 6 fase bercabang & Traitor Variant",
+    comingSoonNote: "Wajib Login • 6 fase bercabang & Traitor Variant",
     coverGradient: "from-purple-950 via-zinc-900 to-rose-950",
     briefing: {
       caseNumber: "KASUS #004",

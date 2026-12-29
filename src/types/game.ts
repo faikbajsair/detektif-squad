@@ -149,6 +149,7 @@ export interface CasePack {
   estimatedMinutes: number;
   minPlayers: number;
   maxPlayers: number;
+  requiresLogin: boolean;
   available: boolean;
   comingSoonNote?: string;
   coverGradient: string;
@@ -208,6 +209,7 @@ export interface RoomState {
   code: string;
   caseId: string;
   hostId: string;
+  hostUserId: string | null;
   playMode: PlayMode;
   evidenceMode: EvidenceMode;
   modifiers: ChallengeModifier[];

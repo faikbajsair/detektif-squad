@@ -13,6 +13,7 @@ export const deceptiveDemiseCase: CasePack = {
   estimatedMinutes: 25,
   minPlayers: 1,
   maxPlayers: 6,
+  requiresLogin: false,
   available: true,
   coverGradient: "from-amber-950 via-zinc-900 to-red-950",
   attribution: {
@@ -634,18 +635,18 @@ export const deceptiveDemiseCase: CasePack = {
       hints: [
         {
           level: 1,
-          title: "Petunjuk 1 — Cek Status Ruangan",
-          text: "Periksa kembali pernyataan Robert Hastings tentang Set Design Workshop (jam 20:05) dan Email Sutradara tentang penutupan Studio 2 (14:00–22:00).",
+          title: "Petunjuk 1 — Cek Status Ruangan & Sandi Diary",
+          text: "Periksa pernyataan Robert tentang Set Design Workshop (disegel 20:05) dan Email Sutradara tentang Studio 2 (disegel 14:00–22:00). Untuk angka misterius di Diary Emily, coba konversi urutan huruf alfabet (A=1, B=2, ..., Z=26).",
         },
         {
           level: 2,
-          title: "Petunjuk 2 — Lacak Jalur di Denah",
-          text: "Emily mengaku di Set Design Workshop (padahal disegel jam 20:05). Sementara Victor mengaku kehilangan keycard di Studio 1 lalu bekerja di Studio 4—coba lihat denah: bisakah ke Studio 4 tanpa keycard jika Studio 2 disegel?",
+          title: "Petunjuk 2 — Terjemahan Sandi Diary & Jalur Denah",
+          text: "Sandi di Diary Emily: [16 15 9 19 15 14] = POISON (Meracuni) dan [19 9 3 11] = SICK (Sakit). Sementara soal alibi: Emily mengaku di Workshop yang sudah disegel, dan Victor mengaku ke Studio 4 tanpa keycard padahal Studio 2 disegel!",
         },
         {
           level: 3,
           title: "Petunjuk 3 — Jawaban Parsial",
-          text: "Ada DUA orang yang berbohong. Alibi Robert Hastings cocok dengan log (masuk 19:50, keluar 22:15). Dua tersangka lainnya tidak mungkin berada di tempat yang mereka klaim.",
+          text: "Ada DUA orang yang berbohong (Emily & Victor). Alibi Robert Hastings cocok dengan log akses (masuk 19:50, keluar 22:15).",
         },
       ],
       successHeadline: "ALIBI TERBONGKAR! FASE 2 TERBUKA",

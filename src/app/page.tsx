@@ -285,6 +285,15 @@ export default function HomePage() {
                     <Users className="h-3.5 w-3.5 text-sky-400" />
                     {c.minPlayers}–{c.maxPlayers} Pemain
                   </span>
+                  {c.requiresLogin ? (
+                    <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                      <Lock className="h-3 w-3" /> Wajib Login
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">
+                      GRATIS • Tanpa Login
+                    </span>
+                  )}
                   {c.attribution && (
                     <span className="inline-flex items-center gap-1">
                       <Shield className="h-3.5 w-3.5 text-emerald-400" />
@@ -298,11 +307,17 @@ export default function HomePage() {
                     type="button"
                     onClick={() => {
                       setErrorMsg(null);
+                      if (c.requiresLogin && !user) {
+                        setShowAuthModal(true);
+                        return;
+                      }
                       setSelectedCase(c);
                     }}
                     className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-3 text-sm font-extrabold text-zinc-950 shadow-md shadow-amber-500/20 transition active:scale-[0.98]"
                   >
-                    Buat Room & Mainkan
+                    {c.requiresLogin && !user
+                      ? "Masuk untuk Memainkan Kasus Ini"
+                      : "Buat Room & Mainkan"}
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 ) : (

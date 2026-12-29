@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { EvidenceItem } from "@/types/game";
 import { InteractiveMap } from "./InteractiveMap";
-import { CipherDecoder } from "./CipherDecoder";
 import { Pin, Search, Check } from "lucide-react";
 
 interface EvidenceViewerProps {
@@ -214,7 +213,7 @@ export function EvidenceViewer({ evidence, onPinClue }: EvidenceViewerProps) {
         </div>
       )}
 
-      {/* Diary + Interactive Cipher Decoder */}
+      {/* Diary (Pure Mystery — Sandi angka dipecahkan manual atau lewat Hint!) */}
       {evidence.cipherNote && (
         <div className="space-y-3">
           <div className="rounded-xl border border-amber-900/50 bg-[#1a1612] p-4 font-serif text-sm leading-relaxed text-amber-100/90 shadow-inner">
@@ -232,7 +231,13 @@ export function EvidenceViewer({ evidence, onPinClue }: EvidenceViewerProps) {
             </p>
           </div>
 
-          <CipherDecoder presets={evidence.cipherNote.encodedTokens} />
+          <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-3 text-xs leading-relaxed text-amber-200/90">
+            <strong>Tantangan Sandi:</strong> Pecahkan sendiri deretan angka di
+            dalam buku harian di atas (Anda bisa menggunakan{" "}
+            <em>Alat Dekoder Manual</em> di tab <strong>Catatan</strong>). Jika
+            buntu, arti sandinya tersedia di menu{" "}
+            <strong>Petunjuk (Hint)</strong> pada tab <strong>Tuduhan</strong>.
+          </div>
         </div>
       )}
 

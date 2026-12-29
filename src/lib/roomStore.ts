@@ -112,6 +112,7 @@ async function generateUniqueRoomCode(): Promise<string> {
 export async function createRoom(params: {
   caseId: string;
   hostName: string;
+  hostUserId?: string | null;
   playMode: PlayMode;
   evidenceMode: EvidenceMode;
   modifiers: ChallengeModifier[];
@@ -143,6 +144,7 @@ export async function createRoom(params: {
     code,
     caseId: casePack.id,
     hostId,
+    hostUserId: params.hostUserId ?? null,
     playMode: params.playMode,
     evidenceMode: params.evidenceMode,
     modifiers: params.modifiers,
