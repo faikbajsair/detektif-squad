@@ -175,6 +175,8 @@ export async function createRoom(params: {
     lastFeedback: null,
     createdAt: now,
     startedAt: null,
+    pausedAt: null,
+    totalPausedMs: 0,
     finishedAt: null,
     updatedAt: now,
   };
@@ -277,7 +279,10 @@ export type RoomActionPayload =
       suspectIds: string[];
       reasonIds: string[];
     }
-  | { type: "reveal_hint"; playerId: string; objectiveId: string };
+  | { type: "reveal_hint"; playerId: string; objectiveId: string }
+  | { type: "toggle_pause"; playerId: string }
+  | { type: "cancel_room"; playerId: string }
+  | { type: "dev_skip_phase"; playerId: string };
 
 export async function applyRoomAction(
   code: string,
@@ -574,6 +579,70 @@ export async function applyRoomAction(
           createdAt: now,
           isSystem: true,
         });
+      }
+      break;
+    }
+
+    case "toggle_pause": {
+      if (!actor.isHost) break;
+      if (room.status === "playing") {
+        room.status = "paused";
+        room.pausedAt = now;
+        room.chatMessages.push({
+          id: generateId("msg"),
+          senderId: "system",
+          senderName: "Markas Detektif",
+          text: `Investigasi dijeda sementara oleh ${actor.name}. Timer dihentikan.`,
+          createdAt: now,
+          isSystem: true,
+        });
+      } else if (room.status === "paused") {
+        if (room.pausedAt) {
+          room.totalPausedMs = (room.totalPausedMs ?? 0) + (now - room.pausedAt);
+        }
+        room.pausedAt = null;
+        room.status = "playing";
+        room.chatMessages.push({
+          id: generateId("msg"),
+          senderId: "system",
+          senderName: "Markas Detektif",
+          text: `Investigasi dilanjutkan kembali oleh ${actor.name}.`,
+          createdAt: now,
+          isSystem: true,
+        });
+      }
+      break;
+    }
+
+    case "cancel_room": {
+      if (!actor.isHost) break;
+      room.status = "cancelled";
+      room.finishedAt = now;
+      syncGameLogToSheets({
+        eventType: "ROOM_CANCELLED",
+        room,
+        caseTitle: casePack.title,
+        detail: `Sesi diakhiri/dibatalkan oleh ${actor.name}`,
+      }).catch(() => {});
+      break;
+    }
+
+    case "dev_skip_phase": {
+      // HANYA aktif saat development lokal (otomatis nonaktif di production!)
+      if (process.env.NODE_ENV === "production") break;
+      const nextPhase = room.currentPhase + 1;
+      const hasNext = casePack.objectives.some((o) => o.phase === nextPhase);
+      if (hasNext) {
+        room.currentPhase = nextPhase;
+        room.votes = {};
+        room.lastFeedback = {
+          type: "info",
+          message: `[DEV MODE] Lompat cepat ke Fase ${nextPhase}.`,
+          timestamp: now,
+        };
+      } else {
+        room.status = "solved";
+        room.finishedAt = now;
       }
       break;
     }

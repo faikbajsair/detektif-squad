@@ -216,7 +216,7 @@ export interface RoomState {
   evidenceMode: EvidenceMode;
   modifiers: ChallengeModifier[];
   timeLimitSeconds: number | null;
-  status: "lobby" | "disclaimer" | "playing" | "solved";
+  status: "lobby" | "disclaimer" | "playing" | "paused" | "cancelled" | "solved";
   players: Player[];
   currentPhase: number;
   solvedObjectiveIds: string[];
@@ -233,6 +233,8 @@ export interface RoomState {
   } | null;
   createdAt: number;
   startedAt: number | null;
+  pausedAt: number | null;
+  totalPausedMs: number;
   finishedAt: number | null;
   updatedAt: number;
 }

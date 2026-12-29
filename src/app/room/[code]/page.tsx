@@ -33,6 +33,10 @@ import {
   Coffee,
   Layers,
   Eye,
+  Pause,
+  FastForward,
+  Power,
+  Home,
 } from "lucide-react";
 
 type TabId = "case" | "evidence" | "accuse" | "notes" | "chat";
@@ -63,6 +67,7 @@ export default function RoomPage({
   );
   const [copiedCode, setCopiedCode] = useState(false);
   const [actionBusy, setActionBusy] = useState(false);
+  const [confirmCancel, setConfirmCancel] = useState(false);
 
   // Voting local selection
   const [pickedSuspects, setPickedSuspects] = useState<string[]>([]);
@@ -542,12 +547,36 @@ export default function RoomPage({
     );
   }
 
-  // ================= 3. SOLVED STATE =================
+  // ================= 3. SOLVED & CANCELLED STATES =================
   if (room.status === "solved") {
     return <DebriefView casePack={casePack} room={room} />;
   }
 
-  // ================= 4. PLAYING STATE =================
+  if (room.status === "cancelled") {
+    return (
+      <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-4 text-center">
+        <div className="w-full rounded-2xl border border-zinc-800 bg-[#131620] p-6 shadow-2xl">
+          <Power className="mx-auto h-10 w-10 text-zinc-400" />
+          <h1 className="mt-3 text-lg font-extrabold text-white">
+            Sesi Investigasi Diakhiri
+          </h1>
+          <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
+            Host menutup room <strong>#{room.code}</strong> ({casePack.title}).
+            Skor sesi ini tidak dicatat ke papan peringkat.
+          </p>
+          <Link
+            href="/"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-3 text-sm font-extrabold text-zinc-950"
+          >
+            <Home className="h-4 w-4" />
+            Kembali ke Katalog Kasus
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  // ================= 4. PLAYING / PAUSED STATE =================
   const currentObjective =
     casePack.objectives.find((o) => o.phase === room.currentPhase) ??
     casePack.objectives[0];
@@ -557,9 +586,18 @@ export default function RoomPage({
   const isAsymmetricActive =
     room.evidenceMode === "asymmetric" && room.players.length > 1;
   const myRole = casePack.roles.find((r) => r.id === currentPlayer.roleId);
+  const isPaused = room.status === "paused";
+  const isDev = process.env.NODE_ENV !== "production";
 
+  const activeReferenceMs = isPaused && room.pausedAt ? room.pausedAt : nowMs;
   const elapsedSec = room.startedAt
-    ? Math.max(0, Math.floor((nowMs - room.startedAt) / 1000))
+    ? Math.max(
+        0,
+        Math.floor(
+          (activeReferenceMs - room.startedAt - (room.totalPausedMs ?? 0)) /
+            1000
+        )
+      )
     : 0;
   const displaySec = room.timeLimitSeconds
     ? Math.max(0, room.timeLimitSeconds - elapsedSec)
@@ -612,33 +650,114 @@ export default function RoomPage({
       {/* Sticky Top HUD */}
       <header className="sticky top-0 z-30 border-b border-zinc-800/90 bg-[#0d1018]/95 px-4 py-2.5 backdrop-blur-md">
         <div className="flex items-center justify-between gap-2">
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-1.5">
+              <Link
+                href="/"
+                title="Kembali ke Katalog"
+                className="inline-flex items-center gap-0.5 rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-bold text-zinc-300 hover:text-white"
+              >
+                <ChevronLeft className="h-3 w-3" /> Katalog
+              </Link>
               <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-black uppercase text-amber-300">
                 FASE {room.currentPhase}/{casePack.objectives.length}
               </span>
-              <span className="font-mono text-[11px] text-zinc-400">
+              <span className="font-mono text-[10px] text-zinc-500">
                 #{room.code}
               </span>
             </div>
-            <div className="mt-0.5 text-xs font-bold text-white truncate max-w-[200px]">
+            <div className="mt-0.5 text-xs font-bold text-white truncate max-w-[190px]">
               {casePack.title}
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 shrink-0">
             <div
               className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 font-mono text-xs font-bold ${
-                room.timeLimitSeconds && displaySec < 180
-                  ? "border-red-500/50 bg-red-500/20 text-red-300 animate-pulse"
-                  : "border-zinc-700 bg-zinc-900 text-zinc-200"
+                isPaused
+                  ? "border-amber-500/50 bg-amber-500/20 text-amber-300"
+                  : room.timeLimitSeconds && displaySec < 180
+                    ? "border-red-500/50 bg-red-500/20 text-red-300 animate-pulse"
+                    : "border-zinc-700 bg-zinc-900 text-zinc-200"
               }`}
             >
               <Clock className="h-3.5 w-3.5 text-amber-400" />
               {timerStr}
             </div>
+
+            {currentPlayer.isHost && (
+              <>
+                <button
+                  type="button"
+                  disabled={actionBusy}
+                  onClick={() => sendAction({ type: "toggle_pause" })}
+                  title={isPaused ? "Lanjutkan Timer" : "Jeda Sementara"}
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900 text-amber-300 hover:border-amber-400 active:scale-95"
+                >
+                  {isPaused ? (
+                    <Play className="h-3.5 w-3.5" />
+                  ) : (
+                    <Pause className="h-3.5 w-3.5" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  disabled={actionBusy}
+                  onClick={() => setConfirmCancel((v) => !v)}
+                  title="Akhiri / Batalkan Sesi"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900 text-rose-400 hover:border-rose-500 active:scale-95"
+                >
+                  <Power className="h-3.5 w-3.5" />
+                </button>
+              </>
+            )}
           </div>
         </div>
+
+        {/* Konfirmasi Akhiri Sesi (Host) */}
+        {confirmCancel && currentPlayer.isHost && (
+          <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-rose-500/40 bg-rose-950/50 px-2.5 py-2 text-[11px]">
+            <span className="text-rose-200 font-semibold">
+              Akhiri sesi tanpa simpan skor?
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setConfirmCancel(false)}
+                className="rounded bg-zinc-800 px-2 py-1 font-bold text-zinc-300"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={() => sendAction({ type: "cancel_room" })}
+                className="rounded bg-rose-600 px-2 py-1 font-bold text-white"
+              >
+                Ya, Tutup
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Dev Quick Skip Bar — HANYA muncul di localhost development */}
+        {isDev && (
+          <div className="mt-2 flex items-center justify-between rounded-lg border border-sky-500/30 bg-sky-950/40 px-2.5 py-1 text-[10px]">
+            <span className="font-mono text-sky-300">
+              DEV TEST MODE (Otomatis hilang saat Live)
+            </span>
+            <button
+              type="button"
+              disabled={actionBusy}
+              onClick={() => sendAction({ type: "dev_skip_phase" })}
+              className="inline-flex items-center gap-1 rounded bg-sky-500 px-2 py-0.5 font-bold text-zinc-950 active:scale-95"
+            >
+              <FastForward className="h-3 w-3" />
+              {room.currentPhase < casePack.objectives.length
+                ? `Lompat Fase ${room.currentPhase + 1}`
+                : "Lompat ke Debrief"}
+            </button>
+          </div>
+        )}
 
         {isAsymmetricActive && myRole && (
           <div className="mt-2 flex items-center justify-between rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px]">
@@ -651,6 +770,45 @@ export default function RoomPage({
           </div>
         )}
       </header>
+
+      {/* Paused Overlay — menyembunyikan bukti agar adil saat dijeda */}
+      {isPaused && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md">
+          <div className="w-full max-w-sm rounded-2xl border border-amber-500/40 bg-[#131620] p-6 text-center shadow-2xl">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-400">
+              <Pause className="h-6 w-6" />
+            </div>
+            <h2 className="mt-3 text-lg font-extrabold text-white">
+              Investigasi Dijeda
+            </h2>
+            <p className="mt-1 text-xs text-zinc-400">
+              Timer berhenti di <strong className="font-mono text-amber-300">{timerStr}</strong>. Berkas bukti disembunyikan sementara hingga sesi dilanjutkan.
+            </p>
+            <div className="mt-5 space-y-2">
+              {currentPlayer.isHost ? (
+                <button
+                  type="button"
+                  disabled={actionBusy}
+                  onClick={() => sendAction({ type: "toggle_pause" })}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 text-sm font-extrabold text-zinc-950"
+                >
+                  <Play className="h-4 w-4" /> Lanjutkan Investigasi
+                </button>
+              ) : (
+                <div className="rounded-xl border border-zinc-800 bg-zinc-900 py-3 text-xs text-zinc-400">
+                  Menunggu Host melanjutkan investigasi...
+                </div>
+              )}
+              <Link
+                href="/"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 py-2.5 text-xs font-bold text-zinc-300"
+              >
+                <Home className="h-3.5 w-3.5" /> Kembali ke Katalog
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Feedback Banner (Phase unlock or wrong answer) */}
       {room.lastFeedback && (

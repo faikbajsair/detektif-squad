@@ -60,9 +60,10 @@ async function postToGas<T = { ok: boolean }>(
 }
 
 export function calculateTeamScore(room: RoomState, estimatedMinutes: number) {
+  const pausedMs = room.totalPausedMs ?? 0;
   const durationSec =
     room.startedAt && room.finishedAt
-      ? Math.max(1, Math.round((room.finishedAt - room.startedAt) / 1000))
+      ? Math.max(1, Math.round((room.finishedAt - room.startedAt - pausedMs) / 1000))
       : 0;
   const totalHints = Object.values(room.revealedHints).reduce(
     (a, b) => a + b,

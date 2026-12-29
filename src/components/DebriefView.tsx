@@ -13,9 +13,10 @@ interface DebriefViewProps {
 export function DebriefView({ casePack, room }: DebriefViewProps) {
   const [copied, setCopied] = useState(false);
 
+  const pausedMs = room.totalPausedMs ?? 0;
   const durationSec =
     room.startedAt && room.finishedAt
-      ? Math.max(1, Math.round((room.finishedAt - room.startedAt) / 1000))
+      ? Math.max(1, Math.round((room.finishedAt - room.startedAt - pausedMs) / 1000))
       : 0;
   const mins = Math.floor(durationSec / 60);
   const secs = durationSec % 60;
