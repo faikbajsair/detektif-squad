@@ -77,6 +77,34 @@ export interface MapRoomInfo {
   }[];
 }
 
+export interface WhatsAppMessage {
+  id: string;
+  sender: string;
+  text: string;
+  time: string;
+  isMine?: boolean;
+}
+
+export interface SocialPostEvidence {
+  platform: "instagram" | "threads" | "tiktok";
+  handle: string;
+  displayName: string;
+  time: string;
+  location?: string;
+  caption: string;
+  visualNote?: string;
+  likes?: string;
+}
+
+export interface VoiceNoteEvidence {
+  fileName: string;
+  durationLabel: string;
+  senderLabel: string;
+  time: string;
+  audioUrl?: string;
+  transcript: string;
+}
+
 export interface EvidenceItem {
   id: string;
   phase: number;
@@ -85,9 +113,19 @@ export interface EvidenceItem {
   category: EvidenceCategory;
   /** Used in Asymmetric Mode to distribute evidence among detective roles */
   roleId: string;
+  /** Optional Polaroid evidence photo (/images/... or /api/assets/<DRIVE_FILE_ID>) */
+  imageUrl?: string;
+  imageCaption?: string;
   metadata?: { label: string; value: string }[];
   paragraphs?: string[];
   interview?: InterviewLine[];
+  whatsappChat?: {
+    chatTitle: string;
+    subtitle?: string;
+    messages: WhatsAppMessage[];
+  };
+  socialPost?: SocialPostEvidence;
+  voiceNote?: VoiceNoteEvidence;
   accessLogs?: AccessLogRow[];
   mapRooms?: MapRoomInfo[];
   cipherNote?: {

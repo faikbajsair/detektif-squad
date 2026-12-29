@@ -281,24 +281,31 @@ export const drafTerakhirLantai14Case: CasePack = {
       subtitle: "Transkrip WhatsApp Tim Investigasi & Dimas Ardiansyah",
       category: "interview",
       roleId: "role-interrogator",
-      interview: [
-        {
-          id: "d1",
-          speaker: "Dimas Ardiansyah",
-          text: "Sumpah demi Tuhan, gue emang di kantor jam 20.14, tapi dari jam 20.05 sampai 20.20 gue lagi di toilet ujung lorong karena sakit perut!",
-        },
-        {
-          id: "d2",
-          speaker: "Detektif Investigator",
-          text: "Lalu kenapa unduhan file memakai MAC Address laptop Nadia dan API Key milikmu?",
-        },
-        {
-          id: "d3",
-          speaker: "Dimas Ardiansyah",
-          text: "Laptop Nadia emang nyala di mejanya tanpa dikunci, siapa aja yang lewat bisa klik! Dan API_KEY_CREATIVE_02 itu gue tulis di sticky notes monitor gue. Model AI suara Raka juga pernah gue simpan di folder Google Drive publik tim kreatif!",
-          isKeyClue: true,
-        },
-      ],
+      whatsappChat: {
+        chatTitle: "Dimas Ardiansyah (Lead Motion & AI)",
+        subtitle: "Konfrontasi WhatsApp — 18 Nov 2026",
+        messages: [
+          {
+            id: "wa-d1",
+            sender: "Dimas Ardiansyah",
+            text: "Sumpah demi Tuhan, gue emang di kantor jam 20.14, tapi dari jam 20.05 sampai 20.20 gue lagi di toilet ujung lorong karena sakit perut!",
+            time: "09:42",
+          },
+          {
+            id: "wa-d2",
+            sender: "Tim Investigasi",
+            text: "Lalu kenapa unduhan file memakai MAC Address laptop Nadia dan API Key milikmu?",
+            time: "09:43",
+            isMine: true,
+          },
+          {
+            id: "wa-d3",
+            sender: "Dimas Ardiansyah",
+            text: "Laptop Nadia emang nyala di mejanya tanpa dikunci, siapa aja yang lewat bisa klik! Dan API_KEY_CREATIVE_02 itu gue tulis di sticky notes monitor gue. Model AI suara Raka juga pernah gue simpan di folder Google Drive publik tim kreatif!",
+            time: "09:44",
+          },
+        ],
+      },
     },
     {
       id: "ev-2d",
@@ -307,31 +314,37 @@ export const drafTerakhirLantai14Case: CasePack = {
       subtitle: "Verifikasi Alibi Makan Malam Keluarga di Menteng",
       category: "document",
       roleId: "role-intel",
-      metadata: [
-        { label: "Akun IG", value: "@tariq.ramadhan" },
-        { label: "Waktu Unggah", value: "17 Nov 2026, 21:40 WIB" },
-        { label: "Caption", value: "Quality time sama sepupu kesayangan #FamilyFirst" },
-      ],
-      paragraphs: [
-        "Tariq mengunggah foto suasana makan malam di sebuah rumah mewah kawasan Menteng sebagai bukti ia tidak terlibat sabotase malam itu.",
-        "Namun, saat diperbesar pada layar televisi di latar belakang ruang makan, terlihat siaran langsung pertandingan Liga Champions yang baru kick-off pukul 03.00 WIB dini hari dua pekan sebelumnya. Foto tersebut adalah unggahan ulang (repost) foto lama.",
-      ],
+      socialPost: {
+        platform: "instagram",
+        handle: "@tariq.ramadhan",
+        displayName: "Tariq Ramadhan",
+        time: "17 Nov, 21:40 WIB",
+        location: "Menteng, Jakarta Pusat",
+        visualNote:
+          "Foto meja makan mewah keluarga besar. Saat diperbesar pada layar TV di latar belakang, terlihat siaran LANGSUNG pertandingan Liga Champions yang sebenarnya kick-off pukul 03:00 WIB dini hari DUA PEKAN SEBELUMNYA (repost foto lama!).",
+        caption: "Quality time sama sepupu kesayangan #FamilyFirst",
+        likes: "142 Suka",
+      },
     },
     {
       id: "ev-2e",
       phase: 2,
-      title: "Transkrip Voice Note Terhapus",
+      title: "Voice Note Terhapus di HP Siska",
       subtitle: "File Audio 10 Detik di Folder Sampah Ponsel Siska",
       category: "forensic",
       roleId: "role-intel",
       metadata: [
-        { label: "Nama File", value: "PTT-20261117-WA0089.opus (Trash)" },
-        { label: "Waktu Kirim", value: "17 Nov 2026, 18:45 WIB" },
+        { label: "Nama File", value: "PTT-20261117-WA0089.opus (Recovered Trash)" },
         { label: "Cocok Vokal", value: "99,4% identik dengan Tariq Ramadhan" },
       ],
-      paragraphs: [
-        "\"Sis, bahan mentah udah gue kirim ke email burner. Pastiin lip-sync batik cokelatnya kelar sebelum jam 8 pagi, biar klien langsung ilfeel dan tender batal!\"",
-      ],
+      voiceNote: {
+        fileName: "PTT-20261117-WA0089.opus",
+        durationLabel: "0:10",
+        senderLabel: "Vokal 99,4% Tariq Ramadhan",
+        time: "17 Nov, 18:45 WIB",
+        transcript:
+          "Sis, bahan mentah udah gue kirim ke email burner. Pastiin lip-sync batik cokelatnya kelar sebelum jam 8 pagi, biar klien langsung ilfeel dan tender batal!",
+      },
     },
 
     // ==================== FASE 3 ====================

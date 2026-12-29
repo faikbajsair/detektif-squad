@@ -5,6 +5,12 @@ import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
 import { CasePack, EvidenceItem, RoomState } from "@/types/game";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
+import {
+  playErrorSfx,
+  playPhaseUnlockSfx,
+  playVictorySfx,
+  setSfxMuted,
+} from "@/lib/sfx";
 import { DisclaimerScreen } from "@/components/DisclaimerScreen";
 import { EvidenceViewer } from "@/components/EvidenceViewer";
 import { CipherDecoder } from "@/components/CipherDecoder";
@@ -37,6 +43,8 @@ import {
   FastForward,
   Power,
   Home,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 
 type TabId = "case" | "evidence" | "accuse" | "notes" | "chat";
@@ -68,6 +76,7 @@ export default function RoomPage({
   const [copiedCode, setCopiedCode] = useState(false);
   const [actionBusy, setActionBusy] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState(false);
+  const [muted, setMuted] = useState(false);
 
   // Voting local selection
   const [pickedSuspects, setPickedSuspects] = useState<string[]>([]);
@@ -202,6 +211,18 @@ export default function RoomPage({
       setLocalNotes(room.sharedNotes);
     }
   }, [room, notesDirty]);
+
+  // Play SFX on feedback / phase / solved transitions
+  useEffect(() => {
+    if (!room?.lastFeedback) return;
+    if (room.status === "solved") {
+      playVictorySfx();
+    } else if (room.lastFeedback.type === "success") {
+      playPhaseUnlockSfx();
+    } else if (room.lastFeedback.type === "error") {
+      playErrorSfx();
+    }
+  }, [room?.lastFeedback?.timestamp, room?.lastFeedback?.type, room?.status]);
 
   // Reset local vote selection when phase changes
   useEffect(() => {
@@ -684,6 +705,23 @@ export default function RoomPage({
               <Clock className="h-3.5 w-3.5 text-amber-400" />
               {timerStr}
             </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                const next = !muted;
+                setMuted(next);
+                setSfxMuted(next);
+              }}
+              title={muted ? "Aktifkan Efek Suara" : "Bisukan Efek Suara"}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-amber-400 active:scale-95"
+            >
+              {muted ? (
+                <VolumeX className="h-3.5 w-3.5 text-zinc-500" />
+              ) : (
+                <Volume2 className="h-3.5 w-3.5 text-amber-400" />
+              )}
+            </button>
 
             {currentPlayer.isHost && (
               <>

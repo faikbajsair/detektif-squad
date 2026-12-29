@@ -108,6 +108,8 @@ export const bungkamDiBalikLoker12Case: CasePack = {
         "Catatan Papan Kunci Ruang Piket & Olah TKP Lantai 2 (14 Okt 2026)",
       category: "forensic",
       roleId: "role-forensic",
+      imageUrl: "/images/cases/case-02-bungkam-loker-12.jpg",
+      imageCaption: "FOTO TKP #01 — Koridor Loker 12 & Tablet Gambar Inventaris Sekolah",
       metadata: [
         {
           label: "Catatan Buku Kunci",
@@ -156,20 +158,29 @@ export const bungkamDiBalikLoker12Case: CasePack = {
       subtitle: "Jejak Pesan Ancaman & Verifikasi Waktu Keberadaan Alya",
       category: "document",
       roleId: "role-intel",
-      metadata: [
-        {
-          label: "IG Story Alya",
-          value: "Diunggah 14 Okt 2026, 15:16 WIB dari Kafe Seberang Sekolah",
-        },
-        {
-          label: "Pesan Masuk Bima",
-          value: "Diterima 14 Okt 2026, 15:13 WIB dari Nomor Tanpa Nama",
-        },
-      ],
-      paragraphs: [
-        "• IG Story Alya Nabila menampilkan video boomerang es matcha di Kafe Seberang Sekolah dengan jam dinding kafe menunjukkan pukul 15:15 WIB (Alya buru-buru ke kafe sehingga lupa mengembalikan kunci ruang ekskul yang terbawa di tasnya).",
-        "• Chat WhatsApp di HP Bima (15:13 WIB): 'Ke ruang ekskul sekarang bawa tablet lo, kalau video lo nangis pas dimarahin guru kemarin nggak mau gue kirim ke akun menfess @smancak_fess.'",
-      ],
+      socialPost: {
+        platform: "instagram",
+        handle: "@alyanabila.art",
+        displayName: "Alya Nabila",
+        time: "15:16 WIB",
+        location: "Kafe Seberang SMA N 8",
+        visualNote:
+          "Video boomerang es matcha di meja kafe dengan jam dinding kafe di latar belakang menunjukkan pukul 15:15 WIB. Alya terburu-buru berangkat sehingga kunci ruang ekskul terbawa di tasnya.",
+        caption: "Ngerjain konsep lomba sambil ngadem dulu guys ☕✨ #KontenKreatif",
+        likes: "84 Suka",
+      },
+      whatsappChat: {
+        chatTitle: "+62 851-XXXX-9921 (Nomor Tanpa Nama)",
+        subtitle: "Pesan masuk ke HP Bima Prakoso — 14 Okt 2026",
+        messages: [
+          {
+            id: "bm-1",
+            sender: "Nomor Tanpa Nama",
+            text: "Ke ruang ekskul sekarang bawa tablet lo, kalau video lo nangis pas dimarahin guru kemarin nggak mau gue kirim ke akun menfess @smancak_fess.",
+            time: "15:13",
+          },
+        ],
+      },
     },
 
     // ==================== FASE 2 ====================
