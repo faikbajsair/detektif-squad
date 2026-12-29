@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ShieldCheck, X, Lock, Mail, User } from "lucide-react";
+import { ShieldCheck, X, Lock, Mail, User, Phone } from "lucide-react";
 
 export interface ClientUser {
   id: string;
@@ -17,6 +17,7 @@ interface AuthModalProps {
 export function AuthModal({ onClose, onSuccess }: AuthModalProps) {
   const [mode, setMode] = useState<"login" | "register">("login");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [loading, setLoading] = useState(false);
@@ -35,7 +36,7 @@ export function AuthModal({ onClose, onSuccess }: AuthModalProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
           mode === "register"
-            ? { email, password, displayName }
+            ? { email, phone, password, displayName }
             : { email, password }
         ),
       });
@@ -111,24 +112,47 @@ export function AuthModal({ onClose, onSuccess }: AuthModalProps) {
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-3">
           {mode === "register" && (
-            <div>
-              <label className="mb-1 block text-xs font-bold text-zinc-300">
-                Nama Detektif
-              </label>
-              <div className="relative">
-                <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
-                <input
-                  type="text"
-                  required
-                  minLength={2}
-                  maxLength={28}
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="Contoh: Detektif Faik"
-                  className="w-full rounded-xl border border-zinc-700 bg-zinc-950 py-2.5 pl-9 pr-3 text-sm text-white outline-none focus:border-amber-400"
-                />
+            <>
+              <div>
+                <label className="mb-1 block text-xs font-bold text-zinc-300">
+                  Nama Detektif
+                </label>
+                <div className="relative">
+                  <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                  <input
+                    type="text"
+                    required
+                    minLength={2}
+                    maxLength={28}
+                    value={displayName}
+                    onChange={(e) => setDisplayName(e.target.value)}
+                    placeholder="Contoh: Detektif Faik"
+                    className="w-full rounded-xl border border-zinc-700 bg-zinc-950 py-2.5 pl-9 pr-3 text-sm text-white outline-none focus:border-amber-400"
+                  />
+                </div>
               </div>
-            </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-zinc-300">
+                  Nomor HP / WhatsApp Aktif
+                </label>
+                <div className="relative">
+                  <Phone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                  <input
+                    type="tel"
+                    inputMode="numeric"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="081234567890"
+                    className="w-full rounded-xl border border-zinc-700 bg-zinc-950 py-2.5 pl-9 pr-3 text-sm text-white outline-none focus:border-amber-400"
+                  />
+                </div>
+                <p className="mt-1 text-[10px] text-zinc-500">
+                  Format Indonesia (08xx / +628xx), otomatis dinormalisasi ke 628xx.
+                </p>
+              </div>
+            </>
           )}
 
           <div>

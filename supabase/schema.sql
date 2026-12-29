@@ -7,10 +7,13 @@
 create table if not exists public.detektif_users (
   id text primary key,
   email text unique not null,
+  phone text unique,
   display_name text not null,
   password_hash text not null,
   created_at bigint not null
 );
+
+create index if not exists idx_detektif_users_phone on public.detektif_users (phone);
 
 -- Amankan tabel user: tutup akses publik langsung dari browser (hanya diakses server via Service Role Key)
 alter table public.detektif_users enable row level security;

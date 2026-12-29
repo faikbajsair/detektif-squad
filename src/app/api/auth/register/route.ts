@@ -18,6 +18,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const user = await registerUser({
       email: String(body.email ?? ""),
+      phone: String(body.phone ?? ""),
       password: String(body.password ?? ""),
       displayName: String(body.displayName ?? ""),
     });

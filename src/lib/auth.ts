@@ -5,6 +5,7 @@ import { getSupabaseServerClient } from "@/lib/supabase";
 export interface AuthUser {
   id: string;
   email: string;
+  phone: string;
   displayName: string;
   passwordHash: string;
   createdAt: number;
@@ -13,7 +14,32 @@ export interface AuthUser {
 export interface PublicUser {
   id: string;
   email: string;
+  phone?: string;
   displayName: string;
+}
+
+// Prefix sah operator seluler Indonesia (Telkomsel, Indosat, XL, Axis, Tri, Smartfren, by.U)
+const VALID_ID_PREFIXES =
+  /^62(81[1-9]|82[1-3]|83[1-8]|85[1-9]|87[7-8]|88[1-9]|89[5-9])\d{6,9}$/;
+
+/** Normalisasi & validasi ketat nomor HP Indonesia -> format 628xxxxxxxxxx */
+export function normalizeAndValidateIndonesianPhone(rawPhone: string): string {
+  const digits = rawPhone.replace(/[^\d+]/g, "").trim();
+  let normalized = digits;
+
+  if (normalized.startsWith("+62")) {
+    normalized = normalized.slice(1);
+  } else if (normalized.startsWith("0")) {
+    normalized = `62${normalized.slice(1)}`;
+  }
+
+  if (!VALID_ID_PREFIXES.test(normalized)) {
+    throw new Error(
+      "Nomor HP tidak valid. Gunakan nomor seluler Indonesia aktif (contoh: 081234567890)."
+    );
+  }
+
+  return normalized;
 }
 
 const SESSION_COOKIE_NAME = "detektif_session";
@@ -126,10 +152,12 @@ function verifySessionToken(
 
 export async function registerUser(params: {
   email: string;
+  phone: string;
   password: string;
   displayName: string;
 }): Promise<PublicUser> {
   const normalizedEmail = params.email.trim().toLowerCase();
+  const normalizedPhone = normalizeAndValidateIndonesianPhone(params.phone);
   const displayName = params.displayName.trim().slice(0, 28);
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
@@ -145,6 +173,7 @@ export async function registerUser(params: {
   const user: AuthUser = {
     id: `usr_${crypto.randomBytes(8).toString("hex")}`,
     email: normalizedEmail,
+    phone: normalizedPhone,
     displayName,
     passwordHash: hashPassword(params.password),
     createdAt: Date.now(),
@@ -152,19 +181,30 @@ export async function registerUser(params: {
 
   const sb = getSupabaseServerClient();
   if (sb) {
-    const { data: existing } = await sb
+    const { data: existingEmail } = await sb
       .from("detektif_users")
       .select("id")
       .eq("email", normalizedEmail)
       .maybeSingle();
 
-    if (existing) {
+    if (existingEmail) {
       throw new Error("Email sudah terdaftar. Silakan masuk (login).");
+    }
+
+    const { data: existingPhone } = await sb
+      .from("detektif_users")
+      .select("id")
+      .eq("phone", normalizedPhone)
+      .maybeSingle();
+
+    if (existingPhone) {
+      throw new Error("Nomor HP sudah terdaftar pada akun lain.");
     }
 
     const { error } = await sb.from("detektif_users").insert({
       id: user.id,
       email: user.email,
+      phone: user.phone,
       display_name: user.displayName,
       password_hash: user.passwordHash,
       created_at: user.createdAt,
@@ -176,10 +216,21 @@ export async function registerUser(params: {
     if (authStore.usersByEmail.has(normalizedEmail)) {
       throw new Error("Email sudah terdaftar. Silakan masuk (login).");
     }
+    const duplicatePhone = Array.from(authStore.usersByEmail.values()).some(
+      (u) => u.phone === normalizedPhone
+    );
+    if (duplicatePhone) {
+      throw new Error("Nomor HP sudah terdaftar pada akun lain.");
+    }
     authStore.usersByEmail.set(normalizedEmail, user);
   }
 
-  return { id: user.id, email: user.email, displayName: user.displayName };
+  return {
+    id: user.id,
+    email: user.email,
+    phone: user.phone,
+    displayName: user.displayName,
+  };
 }
 
 export async function authenticateUser(params: {
@@ -194,7 +245,7 @@ export async function authenticateUser(params: {
   if (sb) {
     const { data } = await sb
       .from("detektif_users")
-      .select("id, email, display_name, password_hash, created_at")
+      .select("id, email, phone, display_name, password_hash, created_at")
       .eq("email", normalizedEmail)
       .maybeSingle();
 
@@ -202,6 +253,7 @@ export async function authenticateUser(params: {
       user = {
         id: data.id,
         email: data.email,
+        phone: data.phone ?? "",
         displayName: data.display_name,
         passwordHash: data.password_hash,
         createdAt: data.created_at,
@@ -214,7 +266,12 @@ export async function authenticateUser(params: {
   if (!user || !verifyPassword(params.password, user.passwordHash)) {
     throw new Error("Email atau kata sandi salah.");
   }
-  return { id: user.id, email: user.email, displayName: user.displayName };
+  return {
+    id: user.id,
+    email: user.email,
+    phone: user.phone,
+    displayName: user.displayName,
+  };
 }
 
 export async function setSessionCookie(user: PublicUser): Promise<void> {
