@@ -677,28 +677,41 @@ export default function RoomPage({
         {/* TAB 1: KASUS & PAPAN PIN */}
         {activeTab === "case" && (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-zinc-800 bg-[#131620] p-4">
-              <div className="text-[10px] font-bold uppercase tracking-widest text-amber-400">
-                {casePack.briefing.caseNumber}
-              </div>
-              <h2 className="mt-1 text-base font-extrabold text-white">
-                {casePack.briefing.headline}
-              </h2>
-              <p className="mt-2 text-xs leading-relaxed text-zinc-300">
-                {casePack.briefing.intro}
-              </p>
-
-              <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl border border-zinc-800 bg-zinc-950/70 p-2.5 text-[11px]">
-                <div>
-                  <span className="text-zinc-500">Korban:</span>
-                  <div className="font-bold text-white">
-                    {casePack.briefing.victimName}
-                  </div>
+            <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-[#131620]">
+              {casePack.coverImage && (
+                <div className="relative h-36 w-full">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={casePack.coverImage}
+                    alt={casePack.title}
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#131620] via-[#131620]/40 to-transparent" />
                 </div>
-                <div>
-                  <span className="text-zinc-500">Waktu Kejadian:</span>
-                  <div className="font-bold text-amber-300">
-                    {casePack.briefing.timeOfIncident}
+              )}
+              <div className="p-4">
+                <div className="text-[10px] font-bold uppercase tracking-widest text-amber-400">
+                  {casePack.briefing.caseNumber}
+                </div>
+                <h2 className="mt-1 text-base font-extrabold text-white">
+                  {casePack.briefing.headline}
+                </h2>
+                <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+                  {casePack.briefing.intro}
+                </p>
+
+                <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl border border-zinc-800 bg-zinc-950/70 p-2.5 text-[11px]">
+                  <div>
+                    <span className="text-zinc-500">Korban:</span>
+                    <div className="font-bold text-white">
+                      {casePack.briefing.victimName}
+                    </div>
+                  </div>
+                  <div>
+                    <span className="text-zinc-500">Waktu Kejadian:</span>
+                    <div className="font-bold text-amber-300">
+                      {casePack.briefing.timeOfIncident}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -715,11 +728,20 @@ export default function RoomPage({
                     key={s.id}
                     className="flex items-start gap-3 rounded-xl border border-zinc-800 bg-[#131620] p-3"
                   >
-                    <div
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xs font-black ${s.avatarColor}`}
-                    >
-                      {s.initials}
-                    </div>
+                    {s.avatarUrl ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={s.avatarUrl}
+                        alt={s.name}
+                        className="h-14 w-14 shrink-0 rounded-xl border border-amber-500/30 object-cover shadow-md"
+                      />
+                    ) : (
+                      <div
+                        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-xs font-black ${s.avatarColor}`}
+                      >
+                        {s.initials}
+                      </div>
+                    )}
                     <div>
                       <div className="text-sm font-bold text-white">
                         {s.name}
@@ -931,11 +953,20 @@ export default function RoomPage({
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
-                        <div
-                          className={`flex h-8 w-8 items-center justify-center rounded-lg text-xs font-black ${s.avatarColor}`}
-                        >
-                          {s.initials}
-                        </div>
+                        {s.avatarUrl ? (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={s.avatarUrl}
+                            alt={s.name}
+                            className="h-10 w-10 shrink-0 rounded-lg border border-amber-500/30 object-cover"
+                          />
+                        ) : (
+                          <div
+                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-xs font-black ${s.avatarColor}`}
+                          >
+                            {s.initials}
+                          </div>
+                        )}
                         <div>
                           <div className="text-sm font-bold text-white">
                             {s.name}

@@ -262,23 +262,39 @@ export default function HomePage() {
               }`}
             >
               <div
-                className={`bg-gradient-to-r ${c.coverGradient} px-4 py-3 border-b border-white/5`}
+                className={`relative overflow-hidden bg-gradient-to-r ${c.coverGradient} border-b border-white/5 ${
+                  c.coverImage ? "min-h-[152px] flex flex-col justify-end p-4" : "px-4 py-3"
+                }`}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-300">
-                    {c.briefing.caseNumber} • {c.genre}
-                  </span>
-                  <span
-                    className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${
-                      DIFFICULTY_BADGE[c.difficulty]
-                    }`}
-                  >
-                    {c.difficultyLabel}
-                  </span>
+                {c.coverImage && (
+                  <>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={c.coverImage}
+                      alt={c.title}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover object-center opacity-75 transition duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#131620] via-[#131620]/60 to-black/30" />
+                  </>
+                )}
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded bg-black/50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-zinc-200 backdrop-blur-sm">
+                      {c.briefing.caseNumber} • {c.genre}
+                    </span>
+                    <span
+                      className={`rounded-full border px-2 py-0.5 text-[10px] font-bold backdrop-blur-sm ${
+                        DIFFICULTY_BADGE[c.difficulty]
+                      }`}
+                    >
+                      {c.difficultyLabel}
+                    </span>
+                  </div>
+                  <h2 className="mt-2 text-base font-extrabold text-white drop-shadow">
+                    {c.title}
+                  </h2>
                 </div>
-                <h2 className="mt-1.5 text-base font-extrabold text-white">
-                  {c.title}
-                </h2>
               </div>
 
               <div className="p-4">

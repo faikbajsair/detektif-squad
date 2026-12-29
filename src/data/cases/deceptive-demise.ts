@@ -16,6 +16,7 @@ export const deceptiveDemiseCase: CasePack = {
   requiresLogin: false,
   available: true,
   coverGradient: "from-amber-950 via-zinc-900 to-red-950",
+  coverImage: "/images/cases/case-01-deceptive-demise.jpg",
   attribution: {
     originalTitle: "Free Murder Mystery - Deceptive Demise",
     copyrightHolder: "PrintMysteries.com",
@@ -67,6 +68,7 @@ export const deceptiveDemiseCase: CasePack = {
       role: "Sutradara (Director)",
       initials: "RH",
       avatarColor: "bg-slate-700 text-amber-200",
+      avatarUrl: "/images/suspects/robert.jpg",
       shortBio:
         "Sutradara film yang menemukan jasad Olivia pada pukul 22:00. Mengaku menyegel Set Design Workshop jam 20:05 karena kabel rusak.",
     },
@@ -76,6 +78,7 @@ export const deceptiveDemiseCase: CasePack = {
       role: "Lawan Main (Co-Star)",
       initials: "EW",
       avatarColor: "bg-rose-900 text-rose-100",
+      avatarUrl: "/images/suspects/emily.jpg",
       shortBio:
         "Aktris lawan main Olivia. Mengaku berada di Set Design Workshop antara pukul 20:00 – 21:00 sendirian.",
     },
@@ -85,6 +88,7 @@ export const deceptiveDemiseCase: CasePack = {
       role: "Kepala Properti (Prop Master)",
       initials: "VS",
       avatarColor: "bg-indigo-900 text-indigo-100",
+      avatarUrl: "/images/suspects/victor.jpg",
       shortBio:
         "Bertanggung jawab atas properti syuting. Mengaku berada di Studio 4 pada pukul 20:00 – 21:00 dan kehilangan kartu aksesnya setelah keluar dari Ruang Make-Up.",
     },

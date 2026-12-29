@@ -16,6 +16,7 @@ export const drafTerakhirLantai14Case: CasePack = {
   requiresLogin: true,
   available: true,
   coverGradient: "from-indigo-950 via-zinc-900 to-rose-950",
+  coverImage: "/images/cases/case-03-draf-terakhir-lantai-14.jpg",
   briefing: {
     caseNumber: "INV-2026-NP14",
     headline: "Sabotase Tender Rp 4,2 Miliar & Fitnah Viral Deepfake AI",
@@ -61,6 +62,7 @@ export const drafTerakhirLantai14Case: CasePack = {
       role: "Senior Account Executive",
       initials: "NL",
       avatarColor: "bg-rose-900 text-rose-100",
+      avatarUrl: "/images/suspects/nadia.jpg",
       shortBio:
         "Bawahan langsung Raka dan jembatan utama klien. Anak sulung generasi sandwich yang menanggung biaya pengobatan ayah dan kuliah dua adiknya. Mengaku pulang naik MRT ke indekos Blok M pukul 19.35 WIB.",
     },
@@ -70,6 +72,7 @@ export const drafTerakhirLantai14Case: CasePack = {
       role: "Lead Motion & AI Artist",
       initials: "DA",
       avatarColor: "bg-indigo-900 text-indigo-100",
+      avatarUrl: "/images/suspects/dimas.jpg",
       shortBio:
         "Staf teknis junior yang sering lembur revisi tanpa upah tambahan. Sangat mahir generative AI dan pernah membuat parodi suara Raka untuk candaan grup internal. Mengaku lembur hingga pukul 22.00 WIB.",
     },
@@ -79,6 +82,7 @@ export const drafTerakhirLantai14Case: CasePack = {
       role: "Head of Strategy & Media Buying",
       initials: "TR",
       avatarColor: "bg-slate-700 text-amber-200",
+      avatarUrl: "/images/suspects/tariq.jpg",
       shortBio:
         "Rekan sejawat Raka yang ambisius mengincar kursi Vice President akhir tahun ini. Sering berselisih anggaran dengan Raka. Mengaku makan malam keluarga besar di Menteng pukul 19.00–23.00 WIB.",
     },

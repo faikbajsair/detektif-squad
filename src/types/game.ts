@@ -37,6 +37,7 @@ export interface Suspect {
   role: string;
   initials: string;
   avatarColor: string;
+  avatarUrl?: string;
   shortBio: string;
 }
 
@@ -153,6 +154,7 @@ export interface CasePack {
   available: boolean;
   comingSoonNote?: string;
   coverGradient: string;
+  coverImage?: string;
   attribution?: AttributionDisclaimer;
   briefing: {
     caseNumber: string;

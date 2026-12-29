@@ -16,6 +16,7 @@ export const bungkamDiBalikLoker12Case: CasePack = {
   requiresLogin: true,
   available: true,
   coverGradient: "from-emerald-950 via-zinc-900 to-amber-950",
+  coverImage: "/images/cases/case-02-bungkam-loker-12.jpg",
   briefing: {
     caseNumber: "SATGAS-2026-SMAN8-12",
     headline:
@@ -62,6 +63,7 @@ export const bungkamDiBalikLoker12Case: CasePack = {
       role: "Kelas 12 IPA / Kapten Futsal & Pentolan Geng Vanguard",
       initials: "RM",
       avatarColor: "bg-slate-700 text-amber-200",
+      avatarUrl: "/images/suspects/reza.jpg",
       shortBio:
         "Senior populer yang sering mendominasi area kantin dan koridor lantai 2. Mengaku latihan tanding futsal di lapangan indoor sejak pukul 15.05 hingga 16.00 WIB. Diam-diam sering menarik 'uang kas angkatan' dari adik kelas.",
     },
@@ -71,6 +73,7 @@ export const bungkamDiBalikLoker12Case: CasePack = {
       role: "Kelas 11 IPA / Ketua Ekskul Konten Kreatif",
       initials: "AN",
       avatarColor: "bg-indigo-900 text-indigo-100",
+      avatarUrl: "/images/suspects/alya.jpg",
       shortBio:
         "Pesaing utama Bima untuk mewakili sekolah di Lomba Desain Nasional, sekaligus pemegang akses kunci ruang ekskul. Mengaku pergi ke kafe seberang sekolah pukul 15.10 WIB untuk membuat konten tugas kelompok.",
     },
@@ -80,6 +83,7 @@ export const bungkamDiBalikLoker12Case: CasePack = {
       role: "Kelas 11 IPS / Teman Sebangku Bima",
       initials: "DR",
       avatarColor: "bg-amber-900 text-amber-100",
+      avatarUrl: "/images/suspects/daffa.jpg",
       shortBio:
         "Teman sekelas Bima yang sedang krisis percaya diri dan sangat ingin diterima masuk lingkaran geng populer Reza. Mengaku mengerjakan tugas Sejarah di perpustakaan lantai 1 sejak pukul 15.00 WIB.",
     },
@@ -89,6 +93,7 @@ export const bungkamDiBalikLoker12Case: CasePack = {
       role: "Kelas 11 Bahasa / Pengurus MPK",
       initials: "NP",
       avatarColor: "bg-rose-900 text-rose-100",
+      avatarUrl: "/images/suspects/nadin.jpg",
       shortBio:
         "Pengurus ketertiban siswa yang dikenal ramah, lembut, dan sering menjadi tempat curhat teman seangkatan. Mengaku merekap buku absensi ekstrakurikuler di Ruang MPK lantai 1 pukul 15.00–15.40 WIB.",
     },
