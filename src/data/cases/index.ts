@@ -1,6 +1,7 @@
 import { CasePack } from "@/types/game";
 import { deceptiveDemiseCase } from "./deceptive-demise";
 import { amplopDiMejaMakanCase } from "./amplop-di-meja-makan";
+import { kunciDiBalikTaplakRendaCase } from "./kunci-di-balik-taplak-renda";
 import { bungkamDiBalikLoker12Case } from "./bungkam-di-balik-loker-12";
 import { drafTerakhirLantai14Case } from "./draf-terakhir-lantai-14";
 
@@ -106,6 +107,7 @@ const comingSoonCases: CasePack[] = [
 export const ALL_CASES: CasePack[] = [
   deceptiveDemiseCase,
   amplopDiMejaMakanCase,
+  kunciDiBalikTaplakRendaCase,
   bungkamDiBalikLoker12Case,
   drafTerakhirLantai14Case,
   ...comingSoonCases,
