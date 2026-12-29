@@ -16,6 +16,7 @@ export const amplopDiMejaMakanCase: CasePack = {
   requiresLogin: false,
   available: true,
   coverGradient: "from-amber-950 via-stone-900 to-rose-950",
+  coverImage: "/images/cases/case-04-amplop-meja-makan.svg",
   briefing: {
     caseNumber: "KASUS-KELUARGA-04",
     headline: "Tuduhan Perselingkuhan di Acara Keluarga & Siapa Pengirim Amplop Anonim?",

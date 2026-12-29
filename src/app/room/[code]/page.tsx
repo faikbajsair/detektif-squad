@@ -15,6 +15,7 @@ import { DisclaimerScreen } from "@/components/DisclaimerScreen";
 import { EvidenceViewer } from "@/components/EvidenceViewer";
 import { CipherDecoder } from "@/components/CipherDecoder";
 import { DebriefView } from "@/components/DebriefView";
+import { SuspectAvatar } from "@/components/SuspectAvatar";
 import {
   FileText,
   FolderOpen,
@@ -951,20 +952,7 @@ export default function RoomPage({
                     key={s.id}
                     className="flex items-start gap-3 rounded-xl border border-zinc-800 bg-[#131620] p-3"
                   >
-                    {s.avatarUrl ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
-                        src={s.avatarUrl}
-                        alt={s.name}
-                        className="h-14 w-14 shrink-0 rounded-xl border border-amber-500/30 object-cover shadow-md"
-                      />
-                    ) : (
-                      <div
-                        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-xs font-black ${s.avatarColor}`}
-                      >
-                        {s.initials}
-                      </div>
-                    )}
+                    <SuspectAvatar suspect={s} size="lg" />
                     <div>
                       <div className="text-sm font-bold text-white">
                         {s.name}
@@ -1176,20 +1164,7 @@ export default function RoomPage({
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
-                        {s.avatarUrl ? (
-                          /* eslint-disable-next-line @next/next/no-img-element */
-                          <img
-                            src={s.avatarUrl}
-                            alt={s.name}
-                            className="h-10 w-10 shrink-0 rounded-lg border border-amber-500/30 object-cover"
-                          />
-                        ) : (
-                          <div
-                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-xs font-black ${s.avatarColor}`}
-                          >
-                            {s.initials}
-                          </div>
-                        )}
+                        <SuspectAvatar suspect={s} size="md" />
                         <div>
                           <div className="text-sm font-bold text-white">
                             {s.name}

@@ -17,6 +17,7 @@ export const suratPerpisahanKamar204Case: CasePack = {
   requiresLogin: false,
   available: true,
   coverGradient: "from-slate-900 via-indigo-950 to-teal-950",
+  coverImage: "/images/cases/case-06-surat-kamar-204.svg",
   briefing: {
     caseNumber: "KASUS-ASRAMA-06",
     headline:

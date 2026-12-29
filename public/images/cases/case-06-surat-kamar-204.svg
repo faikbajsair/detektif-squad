@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="deskLamp" cx="68%" cy="32%" r="60%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="40%" stop-color="#0f172a" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#06080f" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="#06080f"/>
+  <rect width="960" height="540" fill="url(#deskLamp)"/>
+  <!-- Dormitory night window with rain streaks -->
+  <rect x="70" y="45" width="240" height="260" fill="#0f172a" stroke="#334155" stroke-width="5"/>
+  <line x1="190" y1="45" x2="190" y2="305" stroke="#334155" stroke-width="4"/>
+  <line x1="70" y1="175" x2="310" y2="175" stroke="#334155" stroke-width="4"/>
+  <polygon points="70,305 310,305 460,540 20,540" fill="url(#moon)"/>
+  <!-- Study desk surface -->
+  <rect x="0" y="340" width="960" height="200" fill="#111827"/>
+  <line x1="0" y1="340" x2="960" y2="340" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="2"/>
+  <!-- Open Farewell Letter & Recovery Journal -->
+  <g transform="translate(390,355) rotate(-6)">
+    <rect x="8" y="10" width="220" height="145" rx="3" fill="#000" opacity="0.5"/>
+    <rect x="0" y="0" width="220" height="145" rx="3" fill="#f8fafc" opacity="0.92"/>
+    <line x1="20" y1="32" x2="100" y2="32" stroke="#ef4444" stroke-width="3" opacity="0.7"/>
+    <line x1="20" y1="56" x2="192" y2="56" stroke="#64748b" stroke-width="2.5"/>
+    <line x1="20" y1="78" x2="180" y2="78" stroke="#64748b" stroke-width="2.5"/>
+    <line x1="20" y1="100" x2="145" y2="100" stroke="#64748b" stroke-width="2.5"/>
+  </g>
+  <!-- Left-behind Eyeglasses (-4.5) -->
+  <g transform="translate(650,395) rotate(12)" fill="none" stroke="#e2e8f0" stroke-width="5">
+    <circle cx="34" cy="24" r="24" fill="#38bdf8" fill-opacity="0.12"/>
+    <circle cx="102" cy="24" r="24" fill="#38bdf8" fill-opacity="0.12"/>
+    <path d="M58 22 Q68 15 78 22"/>
+    <line x1="10" y1="20" x2="-22" y2="5"/>
+    <line x1="126" y1="20" x2="158" y2="8"/>
+  </g>
+  <!-- Medicine Blister Pack -->
+  <g transform="translate(220,390) rotate(-12)">
+    <rect x="0" y="0" width="110" height="58" rx="8" fill="#cbd5e1" opacity="0.85" stroke="#94a3b8"/>
+    <circle cx="22" cy="18" r="8" fill="#0f172a" opacity="0.35"/>
+    <circle cx="48" cy="18" r="8" fill="#0f172a" opacity="0.35"/>
+    <circle cx="74" cy="18" r="8" fill="#38bdf8"/>
+    <circle cx="96" cy="18" r="8" fill="#38bdf8"/>
+    <circle cx="22" cy="40" r="8" fill="#0f172a" opacity="0.35"/>
+    <circle cx="48" cy="40" r="8" fill="#38bdf8"/>
+    <circle cx="74" cy="40" r="8" fill="#38bdf8"/>
+    <circle cx="96" cy="40" r="8" fill="#38bdf8"/>
+  </g>
+  <!-- Room 204 Plaque shadow -->
+  <rect x="750" y="65" width="130" height="62" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="815" y="106" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="28" font-weight="bold" opacity="0.8">204</text>
+</svg>

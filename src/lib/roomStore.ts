@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import { getCaseById } from "@/data/cases";
 import { getSupabaseServerClient } from "@/lib/supabase";
 import {
@@ -23,8 +25,34 @@ const globalForRooms = globalThis as unknown as {
   __detektifRoomStore?: RoomStoreGlobal;
 };
 
+const LOCAL_DB_PATH = path.join(process.cwd(), ".detektif-local-rooms.json");
+
+function loadLocalRooms(): Map<string, RoomState> {
+  try {
+    if (fs.existsSync(LOCAL_DB_PATH)) {
+      const raw = JSON.parse(fs.readFileSync(LOCAL_DB_PATH, "utf8")) as Record<
+        string,
+        RoomState
+      >;
+      return new Map(Object.entries(raw));
+    }
+  } catch {
+    // Ignore corrupt cache
+  }
+  return new Map<string, RoomState>();
+}
+
+function persistLocalRooms(rooms: Map<string, RoomState>): void {
+  try {
+    const obj = Object.fromEntries(rooms.entries());
+    fs.writeFileSync(LOCAL_DB_PATH, JSON.stringify(obj), "utf8");
+  } catch {
+    // Ignore disk write issues in read-only edge runtimes
+  }
+}
+
 const store: RoomStoreGlobal = globalForRooms.__detektifRoomStore ?? {
-  rooms: new Map<string, RoomState>(),
+  rooms: loadLocalRooms(),
   listeners: new Map<string, Set<Listener>>(),
 };
 
@@ -85,6 +113,7 @@ async function saveRoom(room: RoomState): Promise<void> {
     }
   } else {
     store.rooms.set(room.code, room);
+    persistLocalRooms(store.rooms);
     notifyLocal(room.code, room);
   }
 }
@@ -100,6 +129,11 @@ export async function getRoom(code: string): Promise<RoomState | undefined> {
       .maybeSingle();
     if (error || !data) return undefined;
     return data.state as RoomState;
+  }
+  if (!store.rooms.has(upper)) {
+    const reloaded = loadLocalRooms();
+    const found = reloaded.get(upper);
+    if (found) store.rooms.set(upper, found);
   }
   return store.rooms.get(upper);
 }

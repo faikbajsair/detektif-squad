@@ -16,6 +16,7 @@ export const kunciDiBalikTaplakRendaCase: CasePack = {
   requiresLogin: true,
   available: true,
   coverGradient: "from-rose-950 via-stone-900 to-amber-950",
+  coverImage: "/images/cases/case-05-kunci-taplak-renda.svg",
   briefing: {
     caseNumber: "SEKUEL-KELUARGA-05",
     headline:

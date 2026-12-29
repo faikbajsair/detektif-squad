@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="lamp" cx="50%" cy="22%" r="65%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#78350f" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#090a0f" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c1d14"/>
+      <stop offset="100%" stop-color="#120b08"/>
+    </linearGradient>
+    <linearGradient id="env" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c29563"/>
+      <stop offset="100%" stop-color="#8c6239"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="#090a0f"/>
+  <rect width="960" height="540" fill="url(#lamp)"/>
+  <!-- Dining room window blinds shadows -->
+  <g opacity="0.12" fill="#f59e0b">
+    <rect x="60" y="40" width="220" height="12"/>
+    <rect x="60" y="68" width="220" height="12"/>
+    <rect x="60" y="96" width="220" height="12"/>
+    <rect x="60" y="124" width="220" height="12"/>
+  </g>
+  <!-- Hanging warm dining lamp -->
+  <line x1="480" y1="0" x2="480" y2="95" stroke="#44403c" stroke-width="4"/>
+  <path d="M430 125 Q480 80 530 125 Z" fill="#1c1917" stroke="#f59e0b" stroke-opacity="0.4"/>
+  <ellipse cx="480" cy="126" rx="44" ry="8" fill="#fbbf24" opacity="0.65"/>
+  <!-- Wooden dining table -->
+  <polygon points="0,330 960,330 960,540 0,540" fill="url(#table)"/>
+  <line x1="0" y1="330" x2="960" y2="330" stroke="#78350f" stroke-opacity="0.5" stroke-width="2"/>
+  <!-- Brown mystery envelope center -->
+  <g transform="translate(360,348) rotate(-5)">
+    <rect x="6" y="10" width="250" height="145" rx="4" fill="#000" opacity="0.55"/>
+    <rect x="0" y="0" width="250" height="145" rx="4" fill="url(#env)" stroke="#5c3d22" stroke-width="2"/>
+    <polygon points="0,0 125,84 250,0" fill="#a87c4f" stroke="#5c3d22" stroke-width="1.5"/>
+    <!-- Polaroid photo peeking out -->
+    <g transform="translate(155,-42) rotate(11)">
+      <rect x="0" y="0" width="115" height="130" rx="2" fill="#f5f5f4" stroke="#d6d3d1"/>
+      <rect x="8" y="8" width="99" height="92" fill="#1e293b"/>
+      <circle cx="42" cy="46" r="14" fill="#475569"/>
+      <circle cx="76" cy="50" r="13" fill="#64748b"/>
+      <path d="M22 98 Q42 66 62 98" fill="#334155"/>
+      <path d="M56 98 Q76 68 96 98" fill="#475569"/>
+    </g>
+    <!-- Red wax / confidential smudge -->
+    <circle cx="125" cy="82" r="14" fill="#991b1b" opacity="0.88"/>
+  </g>
+  <!-- Steaming tea cup & eucalyptus bottle silhouette -->
+  <g transform="translate(160,340)">
+    <ellipse cx="42" cy="76" rx="46" ry="12" fill="#000" opacity="0.45"/>
+    <rect x="14" y="18" width="56" height="54" rx="10" fill="#e7e5e4" opacity="0.85"/>
+    <path d="M70 30 C88 30 88 58 70 58" fill="none" stroke="#d6d3d1" stroke-width="6"/>
+  </g>
+  <g transform="translate(730,305)">
+    <rect x="12" y="18" width="38" height="72" rx="8" fill="#14532d" opacity="0.85" stroke="#4ade80" stroke-opacity="0.3"/>
+    <rect x="20" y="4" width="22" height="16" rx="2" fill="#f5f5f4"/>
+  </g>
+</svg>
